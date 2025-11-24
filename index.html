@@ -56,19 +56,6 @@
         background: #22d3ee;
       }
 
-      /* Hide default cursor if we are using a custom one, 
-         but usually better to keep default and add follower 
-         to avoid usability issues on some devices. 
-         We will hide it for the "immersive" feel on desktop only. */
-      @media (pointer: fine) {
-        body {
-          cursor: none;
-        }
-        a, button, input, textarea {
-          cursor: none;
-        }
-      }
-
       /* Selection Color */
       ::selection {
         background-color: rgba(34, 211, 238, 0.3);

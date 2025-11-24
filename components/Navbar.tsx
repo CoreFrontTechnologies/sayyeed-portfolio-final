@@ -29,7 +29,7 @@ const Navbar: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
+        <a href="#home" className="flex items-center gap-2 group cursor-pointer z-50">
           <div className="p-2 rounded bg-slate-900 border border-slate-800 group-hover:border-cyan-500/50 group-hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] transition-all duration-300">
             <Terminal className="w-5 h-5 text-cyan-400" />
           </div>
@@ -60,7 +60,7 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-slate-300 hover:text-cyan-400"
+          className="md:hidden text-slate-300 hover:text-cyan-400 z-50"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -69,18 +69,25 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-xl border-b border-slate-800">
-          <div className="flex flex-col p-6 gap-4">
+        <div className="md:hidden fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-40 flex items-center justify-center">
+          <div className="flex flex-col gap-8 text-center">
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="text-lg text-slate-300 hover:text-cyan-400"
+                className="text-3xl font-bold text-slate-300 hover:text-cyan-400 transition-colors"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 {item.label}
               </a>
             ))}
+            <a 
+              href="#contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-4 px-8 py-3 text-lg font-bold bg-cyan-500 text-slate-950 rounded"
+            >
+              Let's Talk
+            </a>
           </div>
         </div>
       )}
